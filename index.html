@@ -511,12 +511,12 @@
     }
 
     /* Category Hub Cards (Clean Home View) */
-    .categories-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 24px;
-      margin-bottom: 48px;
-    }
+.categories-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 26px;
+  margin-bottom: 48px;
+}
 
     .cat-hub-card {
       background: var(--bg-card);
@@ -538,25 +538,30 @@
       border-color: var(--primary);
     }
 
-    .cat-hub-media {
-      height: 185px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-      border: 1px solid #F1F5F9;
-      border-radius: var(--radius-lg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      margin-bottom: 16px;
-      position: relative;
-    }
+.cat-hub-media {
+  height: 310px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #F1F5F9;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-bottom: 18px;
+  position: relative;
+  overflow: hidden;
+}
 
-    .cat-hub-media img {
-      width: 100%;
-      height: 140%;
-      object-fit: contain;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+.cat-hub-media img {
+  width: 98%;
+  height: 98%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
     .cat-hub-card:hover .cat-hub-media img {
       transform: scale(1.06);
@@ -637,12 +642,19 @@ position: static;
     }
 
     /* International Standard Product Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-      gap: 24px;
-      margin-bottom: 48px;
-    }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 26px;
+  margin-bottom: 48px;
+}
+
+@media (max-width: 720px) {
+  .cards-grid,
+  .categories-hub-grid {
+    grid-template-columns: 1fr;
+  }
+}
 
     .spec-card {
       background: var(--bg-card);
@@ -1572,32 +1584,32 @@ position: static;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card-media {
-      height: 270px;
-      width: 100%;
-      background: #FFFFFF;
-      border: 1px solid #F1F5F9;
-      border-radius: var(--radius-lg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      margin-bottom: 16px;
-      overflow: hidden;
-      text-align: center;
-      cursor: pointer;
-      position: relative;
-    }
+.card-media {
+  height: 340px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid #F1F5F9;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
 
-    .card-media img {
-      width: 96%;
-      height: 96%;
-      max-width: none;
-      max-height: none;
-      object-fit: contain;
-      object-position: center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+.card-media img {
+  width: 98%;
+  height: 98%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
     .card-ref-badge {
       position: absolute;
@@ -2772,7 +2784,7 @@ position: static;
       }
 
       const outW = 800;
-      const outH = 600;
+      const outH = 760;
       const outCanvas = document.createElement("canvas");
       outCanvas.width = outW;
       outCanvas.height = outH;
@@ -2781,7 +2793,7 @@ position: static;
       if (maxX >= minX && maxY >= minY) {
         const cropW = maxX - minX + 1;
         const cropH = maxY - minY + 1;
-        const pad = 14;
+        const pad = 6;
         const availW = outW - pad * 2;
         const availH = outH - pad * 2;
         const fitScale = Math.min(availW / cropW, availH / cropH);
