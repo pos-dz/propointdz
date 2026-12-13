@@ -1,1 +1,1145 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROPOINT — Catalogue &amp; Portail B2B | CAPITAL SYSTEMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #050D1F;
+      --navy: #07122A;
+      --navy-mid: #0B1B33;
+      --navy-card: #12284B;
+      --red: #C8102E;
+      --red-hover: #A60D26;
+      --red-soft: #FFF1F3;
+      --red-border: #F3D5DA;
+      --blue-soft: #EAF1FB;
+      --text-main: #0F172A;
+      --text-muted: #475569;
+      --border: #E3E8F0;
+      --white: #FFFFFF;
+    }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: var(--white);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+    .h { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+
+    .btn-red {
+      background: var(--red); color: var(--white); border: none; border-radius: 8px;
+      padding: 10px 18px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; transition: background 0.2s, transform 0.1s;
+    }
+    .btn-red:hover { background: var(--red-hover); }
+    .btn-red:active { transform: scale(0.99); }
+
+    .btn-ghost {
+      background: var(--white); color: var(--navy-mid); border: 1px solid var(--navy-mid);
+      border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; transition: all 0.2s;
+    }
+    .btn-ghost:hover { background: var(--navy-mid); color: var(--white); }
+
+    .input {
+      width: 100%; border: 1px solid #C5CFDF; border-radius: 8px; padding: 0 12px;
+      min-height: 44px; font-size: 14px; font-weight: 500; color: var(--text-main);
+      background: var(--white); outline: none; transition: border-color 0.2s;
+    }
+    .input:focus { border-color: var(--red); }
+
+    .util-bar { background: var(--navy); color: #C9D6EA; font-size: 12.5px; font-weight: 600; }
+    .util-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 38px; padding: 4px 0; }
+    .lang-pill { padding: 3px 9px; border-radius: 999px; cursor: pointer; transition: 0.2s; }
+    .lang-pill.active { background: var(--red); color: var(--white); }
+
+    .main-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+    .header-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; padding: 14px 0; }
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: var(--red); color: var(--white); font-weight: 700; font-size: 20px; border-radius: 8px; padding: 6px 10px; }
+    .brand-name { font-size: 26px; font-weight: 700; color: var(--navy-mid); letter-spacing: -0.02em; }
+
+    .search-box { flex: 1 1 420px; display: flex; min-width: 0; }
+    .search-box select { width: 175px; flex: none; border-radius: 8px 0 0 8px; font-weight: 600; cursor: pointer; }
+    .search-box input { border-radius: 0; border-left: 0; border-right: 0; }
+    .search-box button { border-radius: 0 8px 8px 0; padding: 0 24px; }
+
+    .main-nav { background: var(--navy-mid); color: var(--white); }
+    .nav-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; }
+    .nav-a { color: var(--white); font-size: 14px; font-weight: 600; padding: 13px 16px; display: inline-block; transition: background 0.2s; }
+    .nav-a:hover { background: rgba(255,255,255,0.12); }
+    .nav-a.highlight { background: var(--red); }
+    .nav-a.highlight:hover { background: var(--red-hover); }
+
+    .hero-wrap { background: var(--red-soft); padding: 18px 0; }
+    .hero-grid { display: flex; gap: 16px; flex-wrap: wrap; align-items: stretch; }
+    .cat-sidebar {
+      flex: 0 0 250px; max-width: 100%; display: flex; flex-direction: column;
+      background: var(--white); border: 1px solid var(--red-border); border-radius: 10px; overflow: hidden;
+    }
+    .cat-sidebar-title { background: var(--red); color: var(--white); font-weight: 700; font-size: 14px; padding: 12px 16px; }
+    .cat-link {
+      display: flex; flex: 1 1 auto; justify-content: space-between; align-items: center;
+      padding: 11px 16px; font-size: 14px; font-weight: 600; color: var(--text-main);
+      border-bottom: 1px solid var(--red-border); cursor: pointer; transition: 0.15s;
+    }
+    .cat-link:last-child { border-bottom: none; }
+    .cat-link:hover, .cat-link.active { background: var(--red); color: var(--white); }
+    .cat-link span { font-size: 12px; font-weight: 700; color: var(--red); background: var(--red-soft); padding: 2px 8px; border-radius: 999px; }
+    .cat-link:hover span, .cat-link.active span { background: rgba(255,255,255,0.2); color: var(--white); }
+
+    .hero-banner {
+      flex: 1 1 520px; min-width: 0; border-radius: 10px; overflow: hidden;
+      background: linear-gradient(115deg, #07122A 0%, #12306A 100%);
+      color: var(--white); display: flex; flex-wrap: wrap; align-items: stretch; min-height: 372px;
+    }
+    .hero-content { flex: 1 1 320px; padding: 34px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .hero-visual { flex: 1 1 280px; padding: 24px; display: flex; align-items: center; justify-content: center; }
+    .hero-slot {
+      width: 100%; height: 100%; min-height: 250px; border-radius: 10px;
+      background: rgba(255,255,255,0.07); border: 1px dashed rgba(255,255,255,0.25);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #D6E1F3; text-align: center; padding: 16px; gap: 10px;
+    }
+
+    .rfq-aside {
+      flex: 0 0 295px; max-width: 100%; background: var(--white);
+      border: 1px solid var(--red-border); border-radius: 10px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .stats-band { background: var(--red); color: var(--white); }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; padding: 18px 0; }
+    .stat-item { display: flex; align-items: baseline; gap: 10px; }
+
+    .cats-band { background: var(--blue-soft); padding: 36px 0; }
+    .cats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 14px; }
+    .tile {
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: 0.2s;
+    }
+    .tile:hover { border-color: var(--red); box-shadow: 0 10px 24px rgba(200, 16, 46, 0.14); transform: translateY(-2px); }
+    .tile-img {
+      width: 100%; aspect-ratio: 4/3; background: #D6E4F7; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1E3A6E;
+    }
+
+    .products-band { background: var(--white); padding: 38px 0; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--blue-soft); color: var(--navy-mid); border: none; border-radius: 999px;
+      padding: 7px 15px; font-size: 13px; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .pill:hover { background: #D6E4F7; }
+    .pill.active { background: var(--navy-mid); color: var(--white); }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .pcard {
+      background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px; transition: 0.2s; position: relative;
+    }
+    .pcard:hover { border-color: var(--red); box-shadow: 0 10px 24px rgba(11, 27, 51, 0.12); }
+    .pic {
+      width: 100%; aspect-ratio: 1/1; border-radius: 8px; background: var(--blue-soft);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; font-size: 12px; font-weight: 700; color: #33507A; text-align: center;
+      cursor: pointer; overflow: hidden; position: relative; padding: 10px;
+    }
+    .pic img { width: 100%; height: 100%; object-fit: contain; }
+    .ref { font-size: 11.5px; font-weight: 800; color: var(--red); letter-spacing: 0.4px; }
+    .pname { font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--text-main); min-height: 38px; cursor: pointer; }
+    .pname:hover { color: var(--red); }
+    .meta { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+    .card-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
+    .card-actions .btn-red { flex: 1; padding: 8px 10px; font-size: 12.5px; min-height: 38px; }
+    .card-actions .btn-ghost { padding: 8px 10px; font-size: 12.5px; min-height: 38px; }
+
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+    .badge-ok { color: #116B34; background: #DDF6E5; }
+    .badge-low { color: #8A4B00; background: #FFEBC7; }
+    .badge-out { color: #A11226; background: #FFE1E5; }
+
+    .why-band { background: var(--navy-mid); color: var(--white); padding: 42px 0; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .why-card { background: var(--navy-card); border-radius: 10px; padding: 20px; }
+    .step-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .step-num {
+      flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--red);
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+
+    .cta-band { background: var(--red); color: var(--white); padding: 28px 0; }
+    footer { background: var(--navy); color: #C9D6EA; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; padding: 40px 0 30px; }
+    .fl a { display: block; color: #C9D6EA; font-size: 14px; padding: 5px 0; transition: 0.15s; }
+    .fl a:hover { color: var(--white); }
+
+    .overlay {
+      position: fixed; inset: 0; background: rgba(5, 13, 31, 0.65); z-index: 1000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal-box {
+      background: var(--white); border-radius: 12px; width: 100%; max-width: 780px;
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      animation: popIn 0.2s ease-out;
+    }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 22px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--white); z-index: 10;
+    }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-muted); padding: 4px 8px; }
+    .close-btn:hover { color: var(--red); }
+
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(5, 13, 31, 0.6); z-index: 1050;
+      display: none; justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer-panel {
+      background: var(--white); width: 100%; max-width: 440px; height: 100%;
+      display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.2);
+    }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .drawer-foot { padding: 16px 18px; border-top: 1px solid var(--border); background: #F8FAFC; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--navy-mid); color: var(--white);
+      padding: 12px 18px; border-radius: 8px; font-size: 13.5px; font-weight: 600;
+      border-left: 4px solid var(--red); box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.25s;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: var(--blue-soft); font-weight: 700; color: var(--navy-mid); }
+
+    .admin-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin-bottom: 16px;
+    }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="util-bar">
+  <div class="wrap util-inner">
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
+      <span>Importateur &amp; grossiste B2B depuis 2008</span>
+      <span>Livraison dans les 58 wilayas</span>
+      <span>Export sur demande</span>
+    </div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <a href="#rfq">Devenir client pro</a>
+      <a href="#contact">Support</a>
+      <button type="button" onclick="openAdminModal()" style="background:none;border:1px solid rgba(255,255,255,0.25);color:#C9D6EA;border-radius:6px;padding:2px 8px;font-size:11.5px;cursor:pointer">⚙ Admin</button>
+      <span style="display:flex;gap:4px">
+        <span class="lang-pill active" onclick="setLang('FR', this)">FR</span>
+        <span class="lang-pill" onclick="setLang('EN', this)">EN</span>
+        <span class="lang-pill" onclick="setLang('AR', this)">العربية</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<header class="main-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand-logo" onclick="resetFilters()">
+      <span class="h brand-badge">PP</span>
+      <div>
+        <div class="h brand-name" style="line-height:1">ProPoint</div>
+        <div style="font-size:10.5px;font-weight:700;color:var(--text-muted);letter-spacing:0.6px">BY CAPITAL SYSTEMS</div>
+      </div>
+    </a>
+
+    <form class="search-box" onsubmit="event.preventDefault(); applyFilters();">
+      <select id="searchCatSelect" aria-label="Catégorie" class="input" onchange="applyFilters()">
+        <option value="ALL">Toutes catégories</option>
+        <option value="POS System">POS System</option>
+        <option value="Vérificateur de prix">Vérificateur de prix</option>
+        <option value="Afficheur prix">Afficheur prix</option>
+        <option value="Lecteur code à barres">Lecteur code à barres</option>
+        <option value="Tiroir caisse">Tiroir caisse</option>
+        <option value="Accessoires">Accessoires</option>
+      </select>
+      <input id="searchInput" aria-label="Rechercher un produit" class="input" placeholder="Rechercher un modèle, une référence (ex: PP-PS 70)..." oninput="applyFilters()">
+      <button type="submit" class="btn-red">Rechercher</button>
+    </form>
+
+    <div style="display:flex;gap:10px">
+      <a href="#rfq" class="btn-ghost">Demande de devis</a>
+      <button type="button" class="btn-red" onclick="toggleDrawer(true)">
+        <span>📋 Mon devis</span>
+        <span id="quoteCountBadge" style="background:rgba(255,255,255,0.22);padding:2px 8px;border-radius:999px;font-size:12px">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <div class="wrap nav-inner">
+    <div class="nav-links">
+      <a class="nav-a highlight" href="#cats" onclick="resetFilters()">☰&nbsp; Toutes les catégories</a>
+      <a class="nav-a" href="#catalog" onclick="filterByStock('ALL')">Catalogue complet</a>
+      <a class="nav-a" href="#catalog" onclick="filterByStock('ok')">En stock immédiat</a>
+      <a class="nav-a" href="#rfq">Devis rapide (RFQ)</a>
+      <a class="nav-a" href="#why">Pourquoi ProPoint</a>
+      <a class="nav-a" href="#contact">Contact</a>
+    </div>
+    <div style="font-size:12.5px;color:#C9D6EA;padding:8px 0">
+      Tarifs réservés aux revendeurs &amp; intégrateurs
+    </div>
+  </div>
+</nav>
+
+<div class="hero-wrap">
+  <div class="wrap hero-grid">
+    <aside class="cat-sidebar">
+      <div class="cat-sidebar-title">Catégories B2B</div>
+      <div id="sidebarCatList" style="display:flex;flex-direction:column;flex:1"></div>
+    </aside>
+
+    <div class="hero-banner">
+      <div class="hero-content">
+        <span style="align-self:flex-start;background:var(--red);border-radius:999px;font-size:12px;font-weight:700;padding:4px 12px">Matériel POS professionnel</span>
+        <h1 class="h" style="font-size:38px;line-height:1.12;letter-spacing:-0.01em">Équipez vos points de vente au prix de gros</h1>
+        <p style="font-size:15px;line-height:1.55;color:#D6E1F3">Caisses tactiles, scanners 1D/2D, tiroirs-caisse et afficheurs clients. Stock disponible en Algérie, garantie officielle, devis chiffré sous 24 h.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="#rfq" class="btn-red" style="padding:0 22px">Demander un devis</a>
+          <a href="#catalog" class="btn-ghost" style="background:transparent;color:#fff;border-color:#fff;padding:0 22px">Explorer le catalogue</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-slot">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <div style="font-weight:700;font-size:15px;color:#fff">Terminal POS Tactile PP-PS 70</div>
+          <div style="font-size:12.5px;color:#B5C4DE">Core i7 · 8 Go RAM · SSD 128 Go · Afficheur VFD</div>
+          <button type="button" class="btn-red" style="min-height:36px;padding:0 14px;font-size:12px;margin-top:4px" onclick="openProductModal('PP-PS 70')">Voir la fiche technique</button>
+        </div>
+      </div>
+    </div>
+
+    <aside id="rfq" class="rfq-aside">
+      <div class="h" style="font-size:19px;font-weight:700;color:var(--navy-mid)">Devis rapide (RFQ)</div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.45">Indiquez le matériel recherché, nous répondons avec nos tarifs de gros et délais.</div>
+      <label style="font-size:12px;font-weight:700">Produit / Référence recherchée
+        <input id="quickRfqProduct" class="input" style="margin-top:4px" placeholder="Ex : PP-REF 08 ou scanner 2D">
+      </label>
+      <label style="font-size:12px;font-weight:700">Quantité estimée
+        <input id="quickRfqQty" class="input" style="margin-top:4px" placeholder="Ex : 20 pièces">
+      </label>
+      <label style="font-size:12px;font-weight:700">Téléphone / WhatsApp
+        <input id="quickRfqPhone" class="input" style="margin-top:4px" placeholder="+213 5XX XX XX XX">
+      </label>
+      <button type="button" class="btn-red" style="font-size:14px" onclick="submitQuickRfq()">Envoyer ma demande</button>
+      <div style="font-size:11.5px;color:var(--text-muted)">Réponse commerciale directe par WhatsApp ou e-mail.</div>
+    </aside>
+  </div>
+</div>
+
+<div class="stats-band">
+  <div class="wrap stats-grid">
+    <div class="stat-item"><span class="h" style="font-size:32px;font-weight:700">2008</span><span style="font-size:13.5px;font-weight:600">sur le marché algérien</span></div>
+    <div class="stat-item"><span class="h" style="font-size:32px;font-weight:700">58</span><span style="font-size:13.5px;font-weight:600">wilayas livrées</span></div>
+    <div class="stat-item"><span class="h" id="statTotalRefs" style="font-size:32px;font-weight:700">19</span><span style="font-size:13.5px;font-weight:600">références au catalogue</span></div>
+    <div class="stat-item"><span class="h" style="font-size:32px;font-weight:700">6</span><span style="font-size:13.5px;font-weight:600">gammes spécialisées POS</span></div>
+  </div>
+</div>
+
+<section id="cats" class="cats-band">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:12px;flex-wrap:wrap">
+      <h2 class="h" style="font-size:26px;color:var(--navy-mid)">Parcourir par catégorie</h2>
+      <a href="#catalog" onclick="resetFilters()" style="font-size:14px;font-weight:700;color:var(--red)">Afficher tout le catalogue →</a>
+    </div>
+    <div class="cats-grid" id="categoryTilesGrid"></div>
+  </div>
+</section>
+
+<section id="catalog" class="products-band">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px;gap:12px;flex-wrap:wrap">
+      <div>
+        <h2 class="h" style="font-size:26px;color:var(--navy-mid)">Catalogue Produits B2B</h2>
+        <div class="meta" id="catalogSubtitle">Prix de gros sur devis · Cliquez sur un produit pour ouvrir sa Fiche Technique</div>
+      </div>
+      <div class="filter-pills">
+        <button type="button" class="pill active" data-filter="ALL" onclick="setPillFilter('ALL', this)">Tous (<span id="countAll">0</span>)</button>
+        <button type="button" class="pill" data-filter="OK" onclick="setPillFilter('OK', this)">En stock</button>
+        <button type="button" class="pill" data-filter="POS System" onclick="setPillFilter('POS System', this)">POS System</button>
+        <button type="button" class="pill" data-filter="Lecteur code à barres" onclick="setPillFilter('Lecteur code à barres', this)">Scanners</button>
+        <button type="button" class="pill" data-filter="Tiroir caisse" onclick="setPillFilter('Tiroir caisse', this)">Tiroirs-caisse</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="productsGrid" style="margin-top:18px"></div>
+    <div id="emptyState" style="display:none;text-align:center;padding:48px 20px;background:var(--blue-soft);border-radius:10px;margin-top:16px">
+      <div class="h" style="font-size:18px;color:var(--navy-mid);margin-bottom:6px">Aucun produit ne correspond à votre recherche</div>
+      <p class="meta" style="margin-bottom:14px">Essayez une autre référence ou réinitialisez les filtres.</p>
+      <button type="button" class="btn-red" onclick="resetFilters()">Réinitialiser les filtres</button>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="why-band">
+  <div class="wrap">
+    <h2 class="h" style="margin-bottom:20px;font-size:26px">Pourquoi acheter chez ProPoint</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="h" style="font-size:18px;font-weight:700;margin-bottom:6px">Garantie officielle</div><div style="font-size:14px;color:#C9D6EA">Matériel garanti avec pièces de rechange et atelier SAV dédié en Algérie.</div></div>
+      <div class="why-card"><div class="h" style="font-size:18px;font-weight:700;margin-bottom:6px">Logistique nationale</div><div style="font-size:14px;color:#C9D6EA">Expédition rapide dans les 58 wilayas et possibilité d'export sur demande.</div></div>
+      <div class="why-card"><div class="h" style="font-size:18px;font-weight:700;margin-bottom:6px">Tarifs de gros dégressifs</div><div style="font-size:14px;color:#C9D6EA">Grilles tarifaires adaptées aux revendeurs, intégrateurs et chaînes de magasins.</div></div>
+      <div class="why-card"><div class="h" style="font-size:18px;font-weight:700;margin-bottom:6px">Support technique B2B</div><div style="font-size:14px;color:#C9D6EA">Accompagnement drivers, pilotes OPOS/ESC-POS et intégration logicielle.</div></div>
+    </div>
+
+    <h3 class="h" style="margin:32px 0 16px;font-size:20px">Comment commander en 4 étapes</h3>
+    <div class="step-grid">
+      <div style="display:flex;gap:12px;align-items:center"><span class="h step-num">1</span><span style="font-size:14px;font-weight:600">Sélectionnez vos références et quantités</span></div>
+      <div style="display:flex;gap:12px;align-items:center"><span class="h step-num">2</span><span style="font-size:14px;font-weight:600">Validez votre panier de devis B2B</span></div>
+      <div style="display:flex;gap:12px;align-items:center"><span class="h step-num">3</span><span style="font-size:14px;font-weight:600">Recevez notre proforma et délais</span></div>
+      <div style="display:flex;gap:12px;align-items:center"><span class="h step-num">4</span><span style="font-size:14px;font-weight:600">Livraison wilaya &amp; suivi SAV</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+    <div>
+      <div class="h" style="font-size:26px;font-weight:700">Besoin d'une offre pour un gros volume ou un appel d'offres ?</div>
+      <div style="font-size:14.5px;margin-top:4px;color:#FFE1E5">Notre équipe commerciale B2B vous répond rapidement par téléphone ou WhatsApp.</div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" onclick="toggleDrawer(true)" style="min-height:44px;padding:0 24px;background:#fff;color:var(--red);border:none;border-radius:8px;font-weight:800;font-size:14px;cursor:pointer">Ouvrir mon devis</button>
+      <a href="#contact" style="display:inline-flex;align-items:center;min-height:44px;padding:0 24px;border:1px solid #fff;border-radius:8px;font-weight:700;font-size:14px">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span class="h" style="background:var(--red);color:#fff;font-weight:700;font-size:18px;border-radius:8px;padding:5px 9px">PP</span>
+        <span class="h" style="font-size:22px;font-weight:700;color:#fff">ProPoint</span>
+      </div>
+      <p style="font-size:14px;line-height:1.6">Importateur et grossiste d'équipements point de vente pour commerces, pharmacies et entreprises en Algérie.</p>
+      <a href="mailto:contact@capitalsystems.dz" style="display:block;margin-top:12px;color:#fff;font-weight:600;font-size:14px">contact@capitalsystems.dz</a>
+    </div>
+    <div class="fl">
+      <div style="color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">Catalogue</div>
+      <a href="#catalog" onclick="selectCategory('POS System')">POS System</a>
+      <a href="#catalog" onclick="selectCategory('Lecteur code à barres')">Lecteurs code-barres</a>
+      <a href="#catalog" onclick="selectCategory('Tiroir caisse')">Tiroirs-caisse</a>
+      <a href="#catalog" onclick="selectCategory('Afficheur prix')">Afficheurs client</a>
+      <a href="#catalog" onclick="selectCategory('Accessoires')">Accessoires</a>
+    </div>
+    <div class="fl">
+      <div style="color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">Services B2B</div>
+      <a href="#rfq">Demande de devis</a>
+      <a href="#why">Garantie &amp; SAV</a>
+      <a href="#why">Support technique</a>
+      <a href="#why">Export</a>
+    </div>
+    <div class="fl">
+      <div style="color:#fff;font-weight:700;font-size:15px;margin-bottom:8px">Réseaux &amp; Contact</div>
+      <a href="#rfq">WhatsApp Commercial</a>
+      <a href="#rfq">Telegram B2B</a>
+      <a href="#contact">Page Facebook</a>
+    </div>
+  </div>
+  <div style="background:var(--navy-dark)">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0;font-size:12.5px;color:#B5C4DE">
+      <span>CAPITAL SYSTEMS — PROPOINT® · © 2008 – 2026</span>
+      <span>Tous droits réservés.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="overlay" id="productModal" onclick="if(event.target===this) closeProductModal()">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <span class="ref" id="modalRef">REF</span>
+        <h3 class="h" id="modalTitle" style="font-size:20px;color:var(--navy-mid)">Titre du produit</h3>
+      </div>
+      <button type="button" class="close-btn" onclick="closeProductModal()">✕</button>
+    </div>
+    <div style="padding:22px;display:flex;gap:24px;flex-wrap:wrap">
+      <div style="flex:1 1 260px">
+        <div id="modalImageBox" style="width:100%;aspect-ratio:1/1;background:var(--blue-soft);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;color:#1E3A6E;font-weight:700;overflow:hidden"></div>
+        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+          <span id="modalStockBadge"></span>
+          <span class="meta" id="modalMoq" style="font-weight:700"></span>
+        </div>
+      </div>
+      <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:14px">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px">Spécifications Techniques</div>
+          <table id="modalSpecsTable"></table>
+        </div>
+        <div style="background:var(--red-soft);border:1px solid var(--red-border);border-radius:8px;padding:12px">
+          <div style="font-size:12.5px;font-weight:700;color:var(--navy-mid);margin-bottom:8px">Ajouter au panier de devis B2B</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="number" id="modalQtyInput" class="input" value="5" min="1" style="width:100px">
+            <button type="button" class="btn-red" style="flex:1" id="modalAddBtn">Ajouter au devis</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="drawer-overlay" id="quoteDrawer" onclick="if(event.target===this) toggleDrawer(false)">
+  <div class="drawer-panel">
+    <div class="modal-head">
+      <div class="h" style="font-size:19px;font-weight:700;color:var(--navy-mid)">Mon Devis B2B (<span id="drawerCount">0</span>)</div>
+      <button type="button" class="close-btn" onclick="toggleDrawer(false)">✕</button>
+    </div>
+    <div class="drawer-body" id="quoteItemsContainer"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
+        <input id="clientCompany" class="input" placeholder="Nom de votre société / magasin *" style="min-height:38px">
+        <input id="clientPhone" class="input" placeholder="Téléphone / WhatsApp (+213...) *" style="min-height:38px">
+        <input id="clientWilaya" class="input" placeholder="Wilaya de livraison (ex: Alger, Oran, Sétif)" style="min-height:38px">
+      </div>
+      <button type="button" class="btn-red" style="width:100%" onclick="sendQuoteViaWhatsApp()">📲 Envoyer le devis sur WhatsApp</button>
+      <button type="button" class="btn-ghost" style="width:100%;margin-top:8px;min-height:38px;font-size:12.5px" onclick="clearQuote()">Vider la sélection</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+  <div class="modal-box" style="max-width:920px">
+    <div class="modal-head">
+      <div class="h" style="font-size:19px;font-weight:700;color:var(--navy-mid)">⚙ Administration Catalogue PROPOINT (Stock, Produits &amp; Sync Manuelle)</div>
+      <button type="button" class="close-btn" onclick="closeAdminModal()">✕</button>
+    </div>
+    <div style="padding:20px" id="adminBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const DEFAULT_PRODUCTS = [
+    { ref: "PP-PS 30", cat: "POS System", name: "PC de caisse tactile i3 4e gén. 4 Go / SSD 128 Go 15\"", short: "Win 10 Pro · Wi-Fi / BT", moq: "2 pcs", stock: "ok", image: "", specs: { "Processeur": "Intel Core i3 (4e Gén.)", "Mémoire RAM": "4 Go DDR3L", "Stockage": "SSD 128 Go", "Écran": "15 pouces Capacitif", "Connectivité": "Wi-Fi, Bluetooth, 6x USB, RJ45, RS232" } },
+    { ref: "PP-PS 70", cat: "POS System", name: "PC de caisse tactile i7 8 Go / SSD 128 Go + afficheur VFD", short: "Tactile 15.6\" + VFD220", moq: "2 pcs", stock: "ok", image: "", specs: { "Processeur": "Intel Core i7", "Mémoire RAM": "8 Go DDR4", "Stockage": "SSD 128 Go", "Écran principal": "15.6 pouces Full HD Capacitif", "Afficheur client": "VFD 2x20 caractères intégré" } },
+    { ref: "PP-PS 35", cat: "POS System", name: "Station tout-en-un i3 + imprimante 80 mm + scanner + écran client", short: "15.6\" + client 11.6\"", moq: "1 pc", stock: "low", image: "", specs: { "Processeur": "Intel Core i3", "Écrans": "15.6\" Tactile + 11.6\" Client", "Imprimante": "Thermique 80 mm intégrée avec massicot", "Scanner": "Lecteur QR / 2D intégré" } },
+    { ref: "PP-PS 30V", cat: "Vérificateur de prix", name: "Vérificateur de prix i3 tactile 11.6\" avec scanner 1D/2D", short: "Wi-Fi / BT · SSD 128 Go", moq: "2 pcs", stock: "ok", image: "", specs: { "Écran": "11.6 pouces Tactile", "Processeur": "Intel Core i3 · 4 Go / SSD 128 Go", "Scanner": "Omnidirectionnel 1D/2D intégré", "Fixation": "Support mural VESA inclus" } },
+    { ref: "PP-AF 7L", cat: "Afficheur prix", name: "Afficheur client 7\" LCD sur pied, USB", short: "Non tactile · articles et montants", moq: "5 pcs", stock: "ok", image: "", specs: { "Taille écran": "7 pouces LCD couleur", "Alimentation & Data": "Câble USB unique (Plug & Play)", "Support": "Pied télescopique orientable" } },
+    { ref: "PP-REF 06", cat: "Afficheur prix", name: "Afficheur client VFD 2x20 caractères, USB", short: "Haute luminosité · bleu-vert", moq: "5 pcs", stock: "ok", image: "", specs: { "Technologie": "VFD haute luminosité", "Affichage": "2 lignes x 20 caractères", "Interface": "USB (émulation COM / ESC-POS)" } },
+    { ref: "PP-REF 17", cat: "Afficheur prix", name: "Écran client secondaire 10.1\" tactile / LCD", short: "HDMI / USB · double affichage", moq: "3 pcs", stock: "low", image: "", specs: { "Diagonale": "10.1 pouces IPS", "Entrée vidéo": "HDMI + USB Touch", "Usage": "Publicité caisse & récapitulatif panier" } },
+    { ref: "PP-REF 07", cat: "Lecteur code à barres", name: "Scanner fixe omnidirectionnel 1D/2D, USB plug & play", short: "Comptoir · lecture rapide QR", moq: "5 pcs", stock: "ok", image: "", specs: { "Type": "Scanner de comptoir CMOS 2D", "Codes lus": "1D, QR Code, DataMatrix, écrans mobile", "Interface": "USB HID / Virtual COM" } },
+    { ref: "PP-REF 08", cat: "Lecteur code à barres", name: "Scanner sans fil 2.4G avec base de charge, 1D/2D", short: "Batterie longue durée · portée 50m", moq: "5 pcs", stock: "low", image: "", specs: { "Transmission": "Sans fil 2.4 GHz + câble USB", "Capteur": "Imager 2D haute précision", "Batterie": "2200 mAh Li-ion avec socle chargeur" } },
+    { ref: "PP-REF 09", cat: "Lecteur code à barres", name: "Douchette laser filaire 1D haute vitesse, USB + support", short: "Idéal supérettes & pharmacies", moq: "10 pcs", stock: "ok", image: "", specs: { "Technologie": "Laser 650 nm", "Vitesse": "300 scans / seconde", "Accessoire": "Support mains-libres inclus" } },
+    { ref: "PP-REF 10", cat: "Lecteur code à barres", name: "Scanner Bluetooth + 2.4G poche 1D/2D pour inventaire", short: "Mémoire interne 16 Mo", moq: "5 pcs", stock: "ok", image: "", specs: { "Connectivité": "Bluetooth 4.2 + Dongle 2.4G + USB", "Mode inventaire": "Stockage jusqu'à 100 000 codes", "Compatibilité": "Windows, Android, iOS" } },
+    { ref: "PP-REF 13", cat: "Lecteur code à barres", name: "Scanner filaire 2D industriel renforcé IP54", short: "Résiste aux chutes de 1,8 m", moq: "5 pcs", stock: "ok", image: "", specs: { "Protection": "Indice IP54 anti-poussière", "Lecture": "Codes abîmés, haute densité 1D/2D", "Câble": "USB renforcé 2 mètres" } },
+    { ref: "PP-REF 11", cat: "Tiroir caisse", name: "Tiroir-caisse métallique 5 billets / 8 pièces, RJ11", short: "Acier renforcé · serrure 3 positions", moq: "5 pcs", stock: "ok", image: "", specs: { "Dimensions": "410 x 420 x 100 mm", "Compartiments": "5 billets (pinces métal) + 8 pièces", "Ouverture": "Impulsion RJ11 (12V/24V) + clé" } },
+    { ref: "PP-REF 12", cat: "Tiroir caisse", name: "Tiroir-caisse compact 4 billets / 8 pièces, RJ11", short: "Gain de place pour petits comptoirs", moq: "5 pcs", stock: "out", image: "", specs: { "Dimensions": "335 x 368 x 80 mm", "Compartiments": "4 billets + 8 pièces amovibles", "Interface": "RJ11 compatible toutes imprimantes POS" } },
+    { ref: "PP-REF 18", cat: "Tiroir caisse", name: "Tiroir-caisse heavy duty 5 billets / 8 pièces", short: "Usage intensif · glissières à billes", moq: "4 pcs", stock: "ok", image: "", specs: { "Châssis": "Acier épais peint poudre noir mat", "Durabilité": "Testé à plus de 1 000 000 cycles", "Fente": "2 fentes frontales chèques/tickets" } },
+    { ref: "PP-ACC 01", cat: "Accessoires", name: "Support articulé double écran VESA 75/100 pour POS", short: "Aluminium robuste · gestion câbles", moq: "5 pcs", stock: "ok", image: "", specs: { "Compatibilité": "VESA 75x75 et 100x100 mm", "Charge max": "Jusqu'à 12 kg", "Matériau": "Alliage d'aluminium moulé" } },
+    { ref: "PP-ACC 02", cat: "Accessoires", name: "Bloc d'alimentation POS 12V 5A (Connecteur 4-pin DIN)", short: "Compatible caisses tactiles PP-PS", moq: "10 pcs", stock: "ok", image: "", specs: { "Sortie": "DC 12V — 5A (60W)", "Connecteur": "4-pin verrouillable", "Protection": "Surtension et court-circuit" } },
+    { ref: "PP-ACC 03", cat: "Accessoires", name: "Lecteur de cartes magnétiques MSR 3 pistes USB", short: "Fixation latérale caisse tactile", moq: "5 pcs", stock: "ok", image: "", specs: { "Pistes": "ISO 1, 2 et 3 bidirectionnel", "Interface": "USB émulation clavier", "Montage": "Vis latérales pour terminaux POS" } },
+    { ref: "PP-ACC 04", cat: "Accessoires", name: "Câble convertisseur USB vers RJ11 ouverture tiroir-caisse", short: "Pilotage direct sans imprimante", moq: "10 pcs", stock: "ok", image: "", specs: { "Entrée": "USB Type-A", "Sortie": "RJ11 6P4C", "Pilote": "Port COM virtuel Windows / Linux" } }
+  ];
+
+  const CATEGORY_META = [
+    { name: "POS System", desc: "Caisses tactiles i3 / i7" },
+    { name: "Vérificateur de prix", desc: "Bornes de consultation" },
+    { name: "Afficheur prix", desc: "LCD 7\" / 10.1\", VFD" },
+    { name: "Lecteur code à barres", desc: "1D / 2D, filaires, sans fil" },
+    { name: "Tiroir caisse", desc: "4 ou 5 billets, RJ11" },
+    { name: "Accessoires", desc: "Supports, alims, MSR" }
+  ];
+
+  const STORAGE_KEY_PRODS = "propoint_products_v2";
+  const STORAGE_KEY_QUOTE = "propoint_quote_v1";
+  const STORAGE_KEY_SYNC_URL = "propoint_manual_sync_url_v1";
+
+  let products = JSON.parse(localStorage.getItem(STORAGE_KEY_PRODS)) || JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+  let quoteCart = JSON.parse(localStorage.getItem(STORAGE_KEY_QUOTE)) || [];
+  let manualSyncUrl = localStorage.getItem(STORAGE_KEY_SYNC_URL) || "https://captal-f12ef-default-rtdb.firebaseio.com/propoint";
+  let activeCategory = "ALL";
+  let activeStockFilter = "ALL";
+  let adminUnlocked = false;
+  let newProdTempImage = "";
+
+  function saveLocalOnly() {
+    localStorage.setItem(STORAGE_KEY_PRODS, JSON.stringify(products));
+    localStorage.setItem(STORAGE_KEY_QUOTE, JSON.stringify(quoteCart));
+    localStorage.setItem(STORAGE_KEY_SYNC_URL, manualSyncUrl);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+  }
+
+  function stockBadgeHTML(status) {
+    if (status === "ok") return '<span class="badge badge-ok">En stock</span>';
+    if (status === "low") return '<span class="badge badge-low">Stock limité</span>';
+    return '<span class="badge badge-out">Rupture de stock</span>';
+  }
+
+  function renderCategories() {
+    const sidebar = document.getElementById("sidebarCatList");
+    const grid = document.getElementById("categoryTilesGrid");
+    sidebar.innerHTML = "";
+    grid.innerHTML = "";
+
+    CATEGORY_META.forEach(c => {
+      const count = products.filter(p => p.cat === c.name).length;
+      const a = document.createElement("a");
+      a.className = "cat-link" + (activeCategory === c.name ? " active" : "");
+      a.href = "#catalog";
+      a.innerHTML = `${c.name} <span>${count}</span>`;
+      a.onclick = () => selectCategory(c.name);
+      sidebar.appendChild(a);
+
+      const tile = document.createElement("a");
+      tile.className = "tile";
+      tile.href = "#catalog";
+      tile.onclick = () => selectCategory(c.name);
+      tile.innerHTML = `
+        <div class="tile-img">
+          <div style="font-size:15px">${c.name}</div>
+          <div style="font-size:11.5px;font-weight:600;color:#475569">${count} modèle${count > 1 ? "s" : ""}</div>
+        </div>
+        <div style="padding:12px 14px">
+          <div style="font-weight:700;font-size:15px">${c.name}</div>
+          <div class="meta">${c.desc} · ${count} réf.</div>
+        </div>
+      `;
+      grid.appendChild(tile);
+    });
+
+    document.getElementById("statTotalRefs").textContent = products.length;
+    document.getElementById("countAll").textContent = products.length;
+  }
+
+  function renderProducts() {
+    const query = document.getElementById("searchInput").value.trim().toLowerCase();
+    const selectCat = document.getElementById("searchCatSelect").value;
+    const effectiveCat = selectCat !== "ALL" ? selectCat : activeCategory;
+
+    const filtered = products.filter(p => {
+      const matchCat = effectiveCat === "ALL" || p.cat === effectiveCat;
+      const matchStock = activeStockFilter === "ALL" || p.stock === activeStockFilter;
+      const matchQuery = !query ||
+        p.ref.toLowerCase().includes(query) ||
+        p.name.toLowerCase().includes(query) ||
+        p.cat.toLowerCase().includes(query) ||
+        p.short.toLowerCase().includes(query);
+      return matchCat && matchStock && matchQuery;
+    });
+
+    const grid = document.getElementById("productsGrid");
+    const empty = document.getElementById("emptyState");
+    grid.innerHTML = "";
+
+    if (filtered.length === 0) {
+      empty.style.display = "block";
+      return;
+    }
+    empty.style.display = "none";
+
+    filtered.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "pcard";
+      const actionBtn = p.stock === "out"
+        ? `<button type="button" class="btn-ghost" onclick="addToQuote('${p.ref}', 1)">Réappro.</button>`
+        : `<button type="button" class="btn-red" onclick="addToQuote('${p.ref}', 1)">+ Devis</button>`;
+
+      const picContent = p.image
+        ? `<img src="${p.image}" alt="${p.ref}">`
+        : `<div style="font-size:16px;color:#0B1B33">${p.ref}</div><div style="font-size:11px;font-weight:500;color:#475569">${p.cat}</div>`;
+
+      card.innerHTML = `
+        <div class="pic" onclick="openProductModal('${p.ref}')">
+          ${picContent}
+          <span style="position:absolute;bottom:8px;right:8px;background:#fff;padding:2px 7px;border-radius:6px;font-size:10.5px;color:#0B1B33;box-shadow:0 1px 3px rgba(0,0,0,0.1)">Fiche ↗</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="ref">${p.ref}</span>
+          ${stockBadgeHTML(p.stock)}
+        </div>
+        <div class="pname" onclick="openProductModal('${p.ref}')">${p.name}</div>
+        <div class="meta">${p.short}<br><strong>MOQ : ${p.moq}</strong></div>
+        <div class="card-actions">
+          <button type="button" class="btn-ghost" onclick="openProductModal('${p.ref}')">Détails</button>
+          ${actionBtn}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  function selectCategory(catName) {
+    activeCategory = catName;
+    activeStockFilter = "ALL";
+    document.getElementById("searchCatSelect").value = catName;
+    renderCategories();
+    applyFilters();
+  }
+
+  function filterByStock(status) {
+    activeStockFilter = status;
+    activeCategory = "ALL";
+    document.getElementById("searchCatSelect").value = "ALL";
+    applyFilters();
+  }
+
+  function setPillFilter(val, btnEl) {
+    document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+    btnEl.classList.add("active");
+    if (val === "ALL") {
+      activeCategory = "ALL";
+      activeStockFilter = "ALL";
+      document.getElementById("searchCatSelect").value = "ALL";
+    } else if (val === "OK") {
+      activeStockFilter = "ok";
+      activeCategory = "ALL";
+      document.getElementById("searchCatSelect").value = "ALL";
+    } else {
+      activeCategory = val;
+      activeStockFilter = "ALL";
+      document.getElementById("searchCatSelect").value = val;
+    }
+    renderCategories();
+    renderProducts();
+  }
+
+  function applyFilters() {
+    renderProducts();
+  }
+
+  function resetFilters() {
+    activeCategory = "ALL";
+    activeStockFilter = "ALL";
+    document.getElementById("searchInput").value = "";
+    document.getElementById("searchCatSelect").value = "ALL";
+    document.querySelectorAll(".pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+    renderCategories();
+    renderProducts();
+  }
+
+  function openProductModal(ref) {
+    const p = products.find(item => item.ref === ref);
+    if (!p) return;
+    document.getElementById("modalRef").textContent = `${p.ref} · ${p.cat}`;
+    document.getElementById("modalTitle").textContent = p.name;
+    document.getElementById("modalImageBox").innerHTML = p.image
+      ? `<img src="${p.image}" alt="${p.ref}" style="width:100%;height:100%;object-fit:contain">`
+      : `<div style="font-size:28px;color:var(--navy-mid);margin-bottom:6px">${p.ref}</div><div style="font-size:13px;color:var(--text-muted)">Visuel haute définition disponible</div>`;
+
+    document.getElementById("modalStockBadge").innerHTML = stockBadgeHTML(p.stock);
+    document.getElementById("modalMoq").textContent = `MOQ : ${p.moq}`;
+
+    const table = document.getElementById("modalSpecsTable");
+    table.innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `
+      <tr><th style="width:38%">${k}</th><td>${v}</td></tr>
+    `).join("");
+
+    const qtyInput = document.getElementById("modalQtyInput");
+    qtyInput.value = parseInt(p.moq) || 1;
+    document.getElementById("modalAddBtn").onclick = () => {
+      addToQuote(p.ref, parseInt(qtyInput.value) || 1);
+      closeProductModal();
+    };
+    document.getElementById("productModal").classList.add("open");
+  }
+
+  function closeProductModal() {
+    document.getElementById("productModal").classList.remove("open");
+  }
+
+  function addToQuote(ref, qty) {
+    const prod = products.find(p => p.ref === ref);
+    if (!prod) return;
+    const existing = quoteCart.find(i => i.ref === ref);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      quoteCart.push({ ref: prod.ref, name: prod.name, qty: qty });
+    }
+    saveLocalOnly();
+    updateQuoteUI();
+    showToast(`✓ ${prod.ref} ajouté à votre devis (${qty} u.)`);
+  }
+
+  function updateQuoteQty(ref, delta) {
+    const item = quoteCart.find(i => i.ref === ref);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      quoteCart = quoteCart.filter(i => i.ref !== ref);
+    }
+    saveLocalOnly();
+    updateQuoteUI();
+  }
+
+  function clearQuote() {
+    quoteCart = [];
+    saveLocalOnly();
+    updateQuoteUI();
+    showToast("Panier de devis vidé.");
+  }
+
+  function updateQuoteUI() {
+    const totalItems = quoteCart.reduce((acc, item) => acc + item.qty, 0);
+    document.getElementById("quoteCountBadge").textContent = quoteCart.length;
+    document.getElementById("drawerCount").textContent = `${quoteCart.length} réf. / ${totalItems} pcs`;
+
+    const container = document.getElementById("quoteItemsContainer");
+    if (quoteCart.length === 0) {
+      container.innerHTML = `
+        <div style="text-align:center;padding:40px 16px;color:var(--text-muted)">
+          <div style="font-size:15px;font-weight:700;color:var(--navy-mid);margin-bottom:6px">Votre liste de devis est vide</div>
+          <div style="font-size:13px">Ajoutez des équipements POS depuis le catalogue pour demander un tarif de gros.</div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = quoteCart.map(item => `
+      <div style="border:1px solid var(--border);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div style="min-width:0">
+          <div class="ref">${item.ref}</div>
+          <div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${item.name}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex:none">
+          <button type="button" onclick="updateQuoteQty('${item.ref}', -1)" style="width:28px;height:28px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;font-weight:700">-</button>
+          <span style="font-size:13px;font-weight:700;min-width:24px;text-align:center">${item.qty}</span>
+          <button type="button" onclick="updateQuoteQty('${item.ref}', 1)" style="width:28px;height:28px;border:1px solid var(--border);background:#fff;border-radius:6px;cursor:pointer;font-weight:700">+</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function toggleDrawer(open) {
+    document.getElementById("quoteDrawer").classList.toggle("open", open);
+  }
+
+  function sendQuoteViaWhatsApp() {
+    if (quoteCart.length === 0) {
+      showToast("Ajoutez d'abord au moins un produit.");
+      return;
+    }
+    const company = document.getElementById("clientCompany").value.trim() || "Client Pro";
+    const phone = document.getElementById("clientPhone").value.trim();
+    const wilaya = document.getElementById("clientWilaya").value.trim() || "Non précisée";
+    if (!phone) {
+      showToast("Veuillez saisir votre numéro de téléphone / WhatsApp.");
+      return;
+    }
+    const lines = quoteCart.map(i => `• ${i.ref} (x${i.qty}) — ${i.name}`).join("%0A");
+    const msg = `Bonjour CAPITAL SYSTEMS (PROPOINT),%0AJe souhaite un devis B2B :%0A*Société :* ${encodeURIComponent(company)}%0A*Tél :* ${encodeURIComponent(phone)}%0A*Wilaya :* ${encodeURIComponent(wilaya)}%0A%0A*Articles :*%0A${lines}`;
+    window.open(`https://wa.me/213000000000?text=${msg}`, "_blank");
+    showToast("Redirection vers WhatsApp Commercial...");
+  }
+
+  function submitQuickRfq() {
+    const prod = document.getElementById("quickRfqProduct").value.trim();
+    const qty = document.getElementById("quickRfqQty").value.trim();
+    const phone = document.getElementById("quickRfqPhone").value.trim();
+    if (!prod || !phone) {
+      showToast("Veuillez renseigner le produit et votre numéro.");
+      return;
+    }
+    showToast("✓ Demande RFQ enregistrée ! Notre équipe vous contacte sous 24h.");
+    document.getElementById("quickRfqProduct").value = "";
+    document.getElementById("quickRfqQty").value = "";
+  }
+
+  /* Image compression helper */
+  function compressImageToDataUrl(file, maxWidth = 800, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleNewProdImage(input) {
+    if (!input.files || !input.files[0]) return;
+    try {
+      newProdTempImage = await compressImageToDataUrl(input.files[0]);
+      showToast("✓ Image compressée et prête.");
+    } catch {
+      showToast("Erreur lors du traitement de l'image.");
+    }
+  }
+
+  /* Admin Mode: Local edits + Manual Sync */
+  function openAdminModal() {
+    document.getElementById("adminModal").classList.add("open");
+    renderAdminBody();
+  }
+  function closeAdminModal() {
+    document.getElementById("adminModal").classList.remove("open");
+  }
+
+  function renderAdminBody() {
+    const body = document.getElementById("adminBody");
+    if (!adminUnlocked) {
+      body.innerHTML = `
+        <div style="max-width:340px;margin:20px auto;text-align:center">
+          <div style="font-weight:700;margin-bottom:8px">Accès Responsable Catalogue</div>
+          <p class="meta" style="margin-bottom:12px">Mot de passe démo : <strong>capsys2026</strong></p>
+          <input type="password" id="adminPassInput" class="input" placeholder="Mot de passe" style="margin-bottom:10px">
+          <button type="button" class="btn-red" style="width:100%" onclick="checkAdminPass()">Déverrouiller</button>
+        </div>`;
+      return;
+    }
+
+    body.innerHTML = `
+      <div class="admin-box">
+        <div style="font-weight:700;color:var(--navy-mid);margin-bottom:8px">🔄 Synchronisation Manuelle (Firebase / JSON)</div>
+        <div class="meta" style="margin-bottom:10px">Aucune synchronisation automatique : les modifications s'enregistrent localement jusqu'à votre clic manuel.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <input id="manualSyncUrlInput" class="input" style="flex:1;min-width:260px;min-height:38px;font-size:12.5px" value="${manualSyncUrl}" placeholder="https://...firebaseio.com/propoint">
+          <button type="button" class="btn-ghost" style="min-height:38px;font-size:12px" onclick="saveSyncUrl()">Enregistrer URL</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="btn-red" style="min-height:36px;font-size:12px" onclick="manualPushCloud()">⬆ Envoyer vers Cloud (Manuel)</button>
+          <button type="button" class="btn-ghost" style="min-height:36px;font-size:12px" onclick="manualPullCloud()">⬇ Récupérer depuis Cloud (Manuel)</button>
+          <button type="button" class="btn-ghost" style="min-height:36px;font-size:12px" onclick="exportCatalogJson()">📄 Exporter JSON</button>
+          <button type="button" class="btn-ghost" style="min-height:36px;font-size:12px" onclick="resetDefaultCatalog()">Réinitialiser défaut</button>
+        </div>
+      </div>
+
+      <div class="admin-box">
+        <div style="font-weight:700;color:var(--navy-mid);margin-bottom:8px">➕ Ajouter un nouveau produit (sauvegarde locale)</div>
+        <div class="admin-grid-2" style="margin-bottom:8px">
+          <input id="newRef" class="input" style="min-height:36px;font-size:12.5px" placeholder="Référence (ex: PP-PS 90)">
+          <select id="newCat" class="input" style="min-height:36px;font-size:12.5px">
+            ${CATEGORY_META.map(c => `<option value="${c.name}">${c.name}</option>`).join("")}
+          </select>
+          <input id="newMoq" class="input" style="min-height:36px;font-size:12.5px" placeholder="MOQ (ex: 2 pcs)" value="2 pcs">
+          <select id="newStock" class="input" style="min-height:36px;font-size:12.5px">
+            <option value="ok">En stock</option>
+            <option value="low">Stock limité</option>
+            <option value="out">Rupture</option>
+          </select>
+        </div>
+        <div class="admin-grid-2" style="margin-bottom:10px">
+          <input id="newName" class="input" style="min-height:36px;font-size:12.5px" placeholder="Désignation complète du produit">
+          <input id="newShort" class="input" style="min-height:36px;font-size:12.5px" placeholder="Résumé court (ex: Tactile 15.6\" · SSD)">
+          <input type="file" accept="image/*" class="input" style="min-height:36px;padding-top:6px;font-size:12px" onchange="handleNewProdImage(this)">
+          <button type="button" class="btn-red" style="min-height:36px;font-size:12.5px" onclick="addNewProductLocal()">Ajouter au catalogue</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Réf.</th><th>Produit</th><th>MOQ</th><th>Statut Stock</th><th>Action</th></tr></thead>
+          <tbody>
+            ${products.map((p, idx) => `
+              <tr>
+                <td><strong>${p.ref}</strong></td>
+                <td>${p.name}</td>
+                <td><input class="input" style="min-height:32px;width:95px;font-size:12px" value="${p.moq}" onchange="updateProductField(${idx}, 'moq', this.value)"></td>
+                <td>
+                  <select class="input" style="min-height:32px;width:145px;font-size:12px" onchange="updateProductField(${idx}, 'stock', this.value)">
+                    <option value="ok" ${p.stock==='ok'?'selected':''}>En stock</option>
+                    <option value="low" ${p.stock==='low'?'selected':''}>Stock limité</option>
+                    <option value="out" ${p.stock==='out'?'selected':''}>Rupture</option>
+                  </select>
+                </td>
+                <td><button type="button" class="close-btn" title="Supprimer" onclick="deleteProductLocal(${idx})">🗑</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function checkAdminPass() {
+    const val = document.getElementById("adminPassInput").value;
+    if (val === "capsys2026") {
+      adminUnlocked = true;
+      renderAdminBody();
+    } else {
+      showToast("Mot de passe incorrect.");
+    }
+  }
+
+  function saveSyncUrl() {
+    const el = document.getElementById("manualSyncUrlInput");
+    if (!el) return;
+    manualSyncUrl = el.value.trim().replace(/\/+$/, "");
+    saveLocalOnly();
+    showToast("✓ URL de synchronisation enregistrée localement.");
+  }
+
+  function getFirebaseJsonUrl() {
+    const base = (manualSyncUrl || "").trim().replace(/\/+$/, "");
+    if (!base) return "";
+    return base.endsWith(".json") ? base : `${base}.json`;
+  }
+
+  async function manualPushCloud() {
+    saveSyncUrl();
+    const url = getFirebaseJsonUrl();
+    if (!url) {
+      showToast("Veuillez saisir une URL Firebase valide.");
+      return;
+    }
+    try {
+      const res = await fetch(url, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products, updatedAt: new Date().toISOString() })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      showToast("✓ Synchronisation manuelle vers le Cloud réussie.");
+    } catch (err) {
+      showToast("Échec de l'envoi Cloud : " + err.message);
+    }
+  }
+
+  async function manualPullCloud() {
+    saveSyncUrl();
+    const url = getFirebaseJsonUrl();
+    if (!url) {
+      showToast("Veuillez saisir une URL Firebase valide.");
+      return;
+    }
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data && Array.isArray(data.products) ? data.products : null);
+      if (!list || list.length === 0) {
+        showToast("Aucune liste produits valide trouvée sur le Cloud.");
+        return;
+      }
+      products = list;
+      saveLocalOnly();
+      renderCategories();
+      renderProducts();
+      renderAdminBody();
+      showToast("✓ Données récupérées depuis le Cloud.");
+    } catch (err) {
+      showToast("Échec de la récupération Cloud : " + err.message);
+    }
+  }
+
+  function exportCatalogJson() {
+    const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "propoint_catalog.json";
+    a.click();
+    showToast("✓ Export JSON téléchargé.");
+  }
+
+  function addNewProductLocal() {
+    const ref = document.getElementById("newRef").value.trim();
+    const cat = document.getElementById("newCat").value;
+    const moq = document.getElementById("newMoq").value.trim() || "1 pc";
+    const stock = document.getElementById("newStock").value;
+    const name = document.getElementById("newName").value.trim();
+    const short = document.getElementById("newShort").value.trim() || cat;
+
+    if (!ref || !name) {
+      showToast("Référence et désignation obligatoires.");
+      return;
+    }
+    if (products.some(p => p.ref.toLowerCase() === ref.toLowerCase())) {
+      showToast("Cette référence existe déjà.");
+      return;
+    }
+    products.unshift({
+      ref,
+      cat,
+      name,
+      short,
+      moq,
+      stock,
+      image: newProdTempImage || "",
+      specs: { "Catégorie": cat, "MOQ": moq }
+    });
+    newProdTempImage = "";
+    saveLocalOnly();
+    renderCategories();
+    renderProducts();
+    renderAdminBody();
+    showToast(`✓ ${ref} ajouté localement.`);
+  }
+
+  function deleteProductLocal(idx) {
+    const removed = products[idx];
+    products.splice(idx, 1);
+    saveLocalOnly();
+    renderCategories();
+    renderProducts();
+    renderAdminBody();
+    showToast(`${removed.ref} supprimé localement.`);
+  }
+
+  function updateProductField(idx, field, val) {
+    products[idx][field] = val;
+    saveLocalOnly();
+    renderProducts();
+    showToast(`✓ ${products[idx].ref} mis à jour localement.`);
+  }
+
+  function resetDefaultCatalog() {
+    products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+    saveLocalOnly();
+    renderCategories();
+    renderProducts();
+    renderAdminBody();
+    showToast("Catalogue local restauré par défaut.");
+  }
+
+  function setLang(code, el) {
+    document.querySelectorAll(".lang-pill").forEach(p => p.classList.remove("active"));
+    el.classList.add("active");
+    document.documentElement.dir = code === "AR" ? "rtl" : "ltr";
+    showToast(`Langue sélectionnée : ${code}`);
+  }
+
+  renderCategories();
+  renderProducts();
+  updateQuoteUI();
+</script>
+</body>
+</html>
